@@ -1,35 +1,19 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 
 function PB() {
-  const [user, setUser] = useState(null);
+  const [count, setCount] = useState(0);
 
-  useEffect(() => {
-    fetch("https://api.github.com/users/octocat")
-      .then((res) => res.json())
-      .then((data) => setUser(data))
-      .catch((err) => console.log(err));
-  }, []);
-
-  if (!user) {
-    return <p>Loading...</p>;
-  }
+  const increment = () => {
+    setCount(count + 1);
+  };
 
   return (
-    <div style={{ textAlign: "center", marginTop: "30px" }}>
-      <h1>{user.login}</h1>
-      <img
-        src={user.avatar_url}
-        alt="avatar"
-        width="120"
-      />
-      <p>{user.name}</p>
-      <a
-        href={user.html_url}
-        target="_blank"
-        rel="noreferrer"
-      >
-        GitHub Profile
-      </a>
+    <div>
+      <h1>Functional Counter</h1>
+      <h2>{count}</h2>
+      <button onClick={increment}>
+        Increment
+      </button>
     </div>
   );
 }

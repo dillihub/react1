@@ -1,10 +1,16 @@
-import Child from "./child";
+import React from "react";
 
 function PC() {
+  const handleClick = () => {
+    alert("Button Clicked");
+  };
+
   return (
-    <div style={{ textAlign: "center", marginTop: "30px" }}>
-      <h1>React Props Example</h1>
-      <Child name="Mohammed" />
+    <div>
+      <h1>Button Event Example</h1>
+      <button onClick={handleClick}>
+        Click Me
+      </button>
     </div>
   );
 }

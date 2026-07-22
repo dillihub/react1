@@ -1,18 +1,21 @@
 import React, { useState } from "react";
 
 function PD() {
-  const [name, setName] = useState("");
+  const [loggedIn, setLoggedIn] = useState(false);
 
   return (
-    <div style={{ textAlign: "center", marginTop: "30px" }}>
-      <h1>React Form</h1>
-      <input
-        type="text"
-        placeholder="Enter Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-      <h2>Hello {name}</h2>
+    <div>
+      <h1>Conditional Rendering</h1>
+      {
+        loggedIn
+          ? <h2>Welcome User</h2>
+          : <h2>Please Login</h2>
+      }
+      <button
+        onClick={() => setLoggedIn(!loggedIn)}
+      >
+        Toggle
+      </button>
     </div>
   );
 }
